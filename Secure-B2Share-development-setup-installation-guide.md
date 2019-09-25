@@ -126,7 +126,7 @@
     ```
 
 ### Create B2ACCESS credentials
-24. You will need to set up two accounts, one for OAuth and one for the login user.  
+19. You will need to set up two accounts, one for OAuth and one for the login user.  
     Use the B2ACCESS staging instance located at the following URL:  
         https://unity.eudat-aai.fz-juelich.de/home 
     1.  Create OAuth credentials.
@@ -141,7 +141,7 @@
 Create an environment variables setup file with configuration bits to be sources when starting the containerized
 support services and when starting the B2SHARE backend.
 
-25. Copy the following into `~/b2share_devenvrc` and adapt the values to fit your credentials and environment:
+20. Copy the following into `~/b2share_devenvrc` and adapt the values to fit your credentials and environment:
     ```bash
     export B2ACCESS_CONSUMER_KEY=b2access_username
     export B2ACCESS_SECRET_KEY=b2access_password
@@ -184,12 +184,12 @@ support services and when starting the B2SHARE backend.
     export SECURE_B2SHARE_NGINX_DHPARAM="$B2SHARE_DATADIR/nginx/dhparam"
     ```
 
-26. Source the previously created environment variable file.
+21. Source the previously created environment variable file.
     ```console
     [b2share@server]$ source ~/b2share_devenvrc
     ```
 
-27. Create the directory for nginx related files.
+22. Create the directory for nginx related files.
     ```console
     [b2share@server]$ mkdir $B2SHARE_DATADIR/nginx
     ```
@@ -202,7 +202,7 @@ support services and when starting the B2SHARE backend.
         [b2share@server]$ openssl dhparam -out $B2SHARE_DATADIR/nginx/dhparam 4096 
         ```
 
-28. Become root, add firewall exceptions for nginx (since it's using the host network we don't get this automatically done by docker),
+23. Become root, add firewall exceptions for nginx (since it's using the host network we don't get this automatically done by docker),
     and start the containers with docker-compose.
     ```console
     [root@server]# source /home/b2share/b2share_devenvrc
@@ -212,7 +212,7 @@ support services and when starting the B2SHARE backend.
     [root@server]# docker-compose -f /home/b2share/dockerize/docker-compose.yml up -d
     ```
 
-29. Initialize B2SHARE's database.
+24. Initialize B2SHARE's database.
     ```console
     [root@server]# su - b2share -s /bin/bash
     [b2share@server]$ workon b2share-dev
@@ -222,12 +222,12 @@ support services and when starting the B2SHARE backend.
     (b2share-dev) [b2share@server]$ b2share upgrade run -v
     ```
 
-30. Load B2SHARE demo data.
+25. Load B2SHARE demo data.
     ```console
     (b2share-dev) [b2share@server]$ b2share demo load_data
     ```
 
-31. Start serving the B2SHARE backend.
+26. Start serving the B2SHARE backend.
     ```console
     (b2share-dev) [b2share@server]$ b2share run -h 127.0.0.1 -p 5000 --reload &
     (b2share-dev) [b2share@server]$ cd ~/b2share/webui && \
