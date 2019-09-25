@@ -185,9 +185,11 @@ support services and when starting the B2SHARE backend.
     ```
 
 26. Source the previously created environment variable file.
-    cd ~/dockerize && ln -s ../uh-iaas_b2share-test01_devenvrc .env
+    ```console
+    [b2share@server]$ source ~/b2share_devenvrc
+    ```
 
-27. Create the the directory for nginx related files.
+27. Create the directory for nginx related files.
     ```console
     [b2share@server]$ mkdir $B2SHARE_DATADIR/nginx
     ```
