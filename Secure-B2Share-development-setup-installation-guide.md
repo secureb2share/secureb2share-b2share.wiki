@@ -209,8 +209,9 @@ support services and when starting the B2SHARE backend.
     and start the containers with docker-compose.
     ```console
     [root@server]# source /home/b2share/b2share_devenvrc
-    [root@server]# firewall-cmd --zone=public --add-port=80/tcp
-    [root@server]# firewall-cmd --zone=public --add-port=443/tcp
+    [root@server]# firewall-cmd --zone=public --permanent --add-service=http
+    [root@server]# firewall-cmd --zone=public --permanent --add-service=https
+    [root@server]# firewall-cmd --reload
     [root@server]# cd /home/b2share/dockerize
     [root@server]# docker-compose -f /home/b2share/dockerize/docker-compose.yml up -d
     ```
