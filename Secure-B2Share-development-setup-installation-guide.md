@@ -133,6 +133,9 @@
         - Register a new account → OAuth 2.0 Client Registration Form
         - The username (email address) and password you register here will be the values to set for
           environment variables `B2ACCESS_CONSUMER_KEY` and `B2ACCESS_SECRET_KEY`, respectively.
+        - "OAuth client return URL" should be set to the following:
+          * `https://$YOUR_FQDN/api/oauth/authorized/b2access/` (replace `$YOUR_FQDN` with your domain name).
+          * Alternatively also add an entry for `http://` (click the blue plus icon).
     2. Create a staff user for login.
         - Register a new account -> EUDAT Staff
         - Create a username and password to use for logging into the B2SHARE instance through B2ACCESS.
